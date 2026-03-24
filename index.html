@@ -3,28 +3,191 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Portfolio</title>
+    <title>Pooja O. | Portfolio</title>
     <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #eef2f3; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
-        .card { background: white; padding: 40px; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); width: 350px; text-align: center; border-top: 8px solid #007bff; }
-        .profile-img { width: 100px; height: 100px; background: #ddd; border-radius: 50%; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; font-size: 40px; }
-        h1 { margin: 10px 0; color: #333; font-size: 24px; }
-        p { color: #777; line-height: 1.6; }
-        .tag { display: inline-block; background: #007bff; color: white; padding: 5px 12px; border-radius: 20px; font-size: 12px; margin-top: 10px; text-transform: uppercase; font-weight: bold; }
-        .contact { margin-top: 20px; border-top: 1px solid #eee; padding-top: 20px; font-size: 14px; color: #555; }
+        :root { 
+            --glass: rgba(255, 255, 255, 0.7); 
+            --border: rgba(255, 255, 255, 0.4);
+            --primary: #4f46e5;
+            --secondary: #6366f1;
+        }
+        * { box-sizing: border-box; scroll-behavior: smooth; }
+        
+        body { 
+            margin: 0; 
+            font-family: 'Inter', system-ui, -apple-system, sans-serif; 
+            background: #f8fafc; 
+            color: #1e293b; 
+            overflow-x: hidden;
+        }
+
+        /* Subtle Mouse Glow */
+        #bg-glow {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(99, 102, 241, 0.12) 0%, transparent 40%);
+            z-index: -1; pointer-events: none;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 60px 20px;
+            gap: 40px; 
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: var(--glass); 
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border); 
+            border-radius: 24px;
+            padding: 40px; 
+            width: 100%; 
+            max-width: 700px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .glass-card:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(0,0,0,0.07); }
+
+        h1 { font-size: 2.8rem; margin: 0; color: var(--primary); letter-spacing: -1px; }
+        h2 { color: #334155; margin-top: 0; font-size: 1.5rem; border-left: 4px solid var(--primary); padding-left: 15px; }
+        
+        /* Grid for Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .skill-item { 
+            background: white; 
+            padding: 10px; 
+            border-radius: 12px; 
+            text-align: center;
+            font-size: 0.85rem; 
+            font-weight: 600;
+            border: 1px solid #e2e8f0;
+            color: #475569;
+        }
+
+        .bio-text { line-height: 1.7; color: #475569; font-size: 1.05rem; }
+
+        /* DB Section */
+        .db-panel { 
+            background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+            padding: 20px; 
+            border-radius: 18px; 
+            margin-top: 25px; 
+            border: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-db { 
+            background: var(--primary); 
+            color: white; 
+            border: none; 
+            padding: 12px 20px; 
+            border-radius: 12px; 
+            cursor: pointer; 
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+        .btn-db:active { transform: scale(0.95); }
+
+        .footer-note { font-size: 0.8rem; color: #94a3b8; margin-top: 50px; text-align: center; }
     </style>
 </head>
 <body>
-    <div class="card">
-        <div class="profile-img">👤</div>
-        <h1>YOUR NAME HERE</h1>
-        <div class="tag">College Student</div>
-        <p>I am a student at YOUR COLLEGE NAME. This is my full-stack portfolio project built with Node.js and TiDB Cloud.</p>
-        
-        <div class="contact">
-            <strong>Email:</strong> your-email@example.com<br>
-            <strong>Major:</strong> Computer Science
+
+    <div id="bg-glow"></div>
+
+    <div class="container">
+        <div class="glass-card" id="home">
+            <span style="text-transform: uppercase; font-weight: 800; color: var(--primary); font-size: 0.8rem; letter-spacing: 2px;">Portfolio 2026</span>
+            <h1>Pooja O.</h1>
+            <p style="font-size: 1.2rem; color: #64748b; margin-bottom: 30px;">BSc AIML Student | 2nd Semester</p>
+            
+            <div class="db-panel">
+                <div>
+                    <div style="font-size: 0.75rem; font-weight: 700; color: #94a3b8; text-transform: uppercase;">TiDB Cloud Real-time Status</div>
+                    <div style="font-size: 1.4rem; font-weight: 800; color: #1e293b;"><span id="like-count">0</span> Interactions</div>
+                </div>
+                <button class="btn-db" onclick="addLike()">✨ Interaction Test</button>
+            </div>
         </div>
+
+        <div class="glass-card" id="bio">
+            <h2>About Me</h2>
+            <p class="bio-text">
+                I am a passionate student explorer in the field of **Artificial Intelligence and Machine Learning**. 
+                My goal is to bridge the gap between complex data algorithms and user-friendly web interfaces. 
+                Currently focusing on building scalable full-stack applications that utilize cloud-native databases.
+            </p>
+        </div>
+
+        <div class="glass-card" id="skills">
+            <h2>Technical Arsenal</h2>
+            <div class="skills-grid">
+                <div class="skill-item">HTML5</div>
+                <div class="skill-item">CSS3</div>
+                <div class="skill-item">JavaScript</div>
+                <div class="skill-item">React</div>
+                <div class="skill-item">Node.js</div>
+                <div class="skill-item">MySQL</div>
+                <div class="skill-item">MongoDB</div>
+                <div class="skill-item">R</div>
+                <div class="skill-item">C</div>
+            </div>
+        </div>
+
+        <div class="glass-card" id="projects">
+            <h2>Upcoming Projects</h2>
+            <p class="bio-text">Something big is cooking! I'm currently conceptualizing an AI-driven data visualization tool built on the MERN stack.</p>
+            <div style="border: 2px dashed #cbd5e1; padding: 40px; border-radius: 20px; text-align: center; color: #94a3b8; font-weight: 600;">
+                Project Slots Open [Semester 2]
+            </div>
+        </div>
+
+        <div class="footer-note">Built with Node.js, TiDB Cloud, and Passion.</div>
     </div>
+
+    <script>
+        // Subtle Mouse Glow Follower
+        document.addEventListener('mousemove', (e) => {
+            document.body.style.setProperty('--x', e.clientX + 'px');
+            document.body.style.setProperty('--y', e.clientY + 'px');
+        });
+
+        // Function to get data from server
+        async function updateUI() {
+            try {
+                const response = await fetch('/get-likes');
+                const data = await response.json();
+                document.getElementById('like-count').innerText = data.likes;
+            } catch (err) {
+                console.error("Failed to load likes:", err);
+            }
+        }
+
+        // Function to send data to server
+        async function addLike() {
+            try {
+                const response = await fetch('/add-like', { method: 'POST' });
+                if (response.ok) {
+                    updateUI(); 
+                }
+            } catch (err) {
+                console.error("Failed to add like:", err);
+            }
+        }
+
+        // Initial load
+        updateUI();
+    </script>
 </body>
 </html>
